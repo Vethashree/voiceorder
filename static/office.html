@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceOrder · Office</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Voice<span>Order</span> · Office</h1>
+    <a href="/salesman">Salesman app →</a>
+  </header>
+
+  <main class="wide">
+    <div id="message" class="msg hidden"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Orders today</div><div class="v" id="sOrders">–</div></div>
+      <div class="stat"><div class="k">Sales today</div><div class="v" id="sRevenue">–</div></div>
+      <div class="stat"><div class="k">To pack / dispatch</div><div class="v" id="sPending">–</div></div>
+      <div class="stat"><div class="k">Low-stock items</div><div class="v" id="sLow">–</div></div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <section class="card">
+          <h2>Sales — last 7 days</h2>
+          <div class="bars" id="bars"></div>
+        </section>
+        <section class="card">
+          <h2>Live orders <span id="liveDot" class="badge matched" style="text-transform:none;">● live</span></h2>
+          <div class="table-scroll">
+            <table class="orders">
+              <thead><tr><th>#</th><th>Time</th><th>Shop</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+      <div>
+        <section class="card">
+          <h2>Low stock — reorder</h2>
+          <ul class="list" id="lowStock"></ul>
+        </section>
+        <section class="card">
+          <h2>Shops not ordering (3+ days)</h2>
+          <ul class="list" id="inactive"></ul>
+        </section>
+        <section class="card">
+          <h2>Top products (7 days)</h2>
+          <ul class="list" id="topProducts"></ul>
+        </section>
+        <section class="card">
+          <h2>Salesmen (7 days)</h2>
+          <ul class="list" id="salesmen"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/office.js"></script>
+</body>
+</html>
